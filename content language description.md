@@ -1,5 +1,16 @@
 # purpose and scope of the content language
-TODO Write this.
+The content language does...
+* declare nodes.
+* declare a node's inputs and outputs.
+* declare connections between nodes' inputs and outputs.
+* describe the nesting of nodes.
+* assign metadata to nodes.
+* do all of this in a human-editable format.
+The content language does not...
+* describe the positions of elements.
+* describe the sizes of elements.
+* describe the styles of elements.
+* get written by any component of GOLL-E.
 
 # nodes
 TODO Write this.
@@ -13,7 +24,7 @@ TODO Write this.
 ## metadata
 TODO Write this.
 
-## connections 
+# connections 
 TODO write this.
 
 # containment and scoping
