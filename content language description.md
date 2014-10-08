@@ -1,3 +1,5 @@
+TODO Add diagrams.
+
 # purpose and scope of the content language
 
 The content language does...
@@ -32,16 +34,37 @@ Charlie
 Delta
 Echo
 ```
-TODO Write this.
 
 
 # parts of a node
-TODO Write this.
+
+Nodes with parts take the form of curly-brace bound blocks.
+
+Example: a node with some unspecified parts
+```
+Alpha {
+	// Some parts go here.
+}
+```
+
+Let's look at what parts a node can have.
+
 
 
 ## inputs and outputs
-TODO Write this.
 
+A node can have inputs (to which connections will point) and outputs (from which connections will point). These are declared inside of the node's block, one to a line, in the formats '>my_input_name' and '<my_output_name', respectively.
+
+Example: a node with three inputs and two outputs
+```
+Alpha {
+	>my_first_input
+	>my_second_input
+	>my_third_input
+	<my_first_output
+	<my_second_output
+}
+```
 
 ## metadata
 Metadata 
