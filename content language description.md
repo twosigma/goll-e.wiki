@@ -6,6 +6,7 @@ The content language does...
 * describe the nesting of nodes.
 * assign metadata to nodes.
 * do all of this in a human-editable format.
+
 The content language does not...
 * describe the positions of elements.
 * describe the sizes of elements.
