@@ -92,4 +92,41 @@ In light of the nesting of nodes, there are some restrictions on which nodes can
 * a connection from an input of node A to an input of node B, where A contains B
 * a connection from an output of node A to an output of node B, where B contains A
 
-TODO example
+Example: a set of nested nodes with all of the possible connections (excluding reflexive connections and default inputs and outputs)
+```
+Alpha {
+	>my_input
+	<my_output
+
+	Bravo {
+		>my_input
+		<my_output
+	}
+
+	Charlie {
+		>my_input
+		<my_output
+	}
+
+	// sibling connections
+	Bravo<my_output -> Charlie>my_input
+	Charlie<my_output -> Bravo>my_input
+
+	// parent-to-child connections
+	Alpha>my_input -> Bravo>my_input
+	Alpha>my_input -> Charlie>my_input
+
+	// child-to-parent connections
+	Bravo<my_output -> Alpha<my_output
+	Charlie<my_output -> Alpha<my_output
+}
+
+Delta {
+	>my_input
+	<my_output
+}
+
+// connections between top-level sibling nodes
+Alpha<my_output -> Delta>my_input
+Delta<my_output -> Alpha>my_output
+```
