@@ -1,5 +1,6 @@
 TODO Add diagrams.
 
+
 # purpose and scope of the content language
 
 The content language does...
@@ -84,4 +85,11 @@ TODO Write this.
 
 
 ## Connections can't break containers.
-TODO Write this.
+
+In light of the nesting of nodes, there are some restrictions on which nodes can share connections. The following three types of connections are the only permissible types:
+
+* a connection from an output of node A to an input of node B, where A and B are siblings
+* a connection from an input of node A to an input of node B, where A contains B
+* a connection from an output of node A to an output of node B, where B contains A
+
+TODO example
