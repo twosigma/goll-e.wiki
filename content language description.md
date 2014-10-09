@@ -51,10 +51,9 @@ Alpha {
 Let's look at what parts a node can have.
 
 
-
 ## inputs and outputs
 
-A node can have inputs (to which connections will point) and outputs (from which connections will point). These are declared inside of the node's block, one to a line, in the formats '>my_input_name' and '<my_output_name', respectively.
+A node can have inputs (to which connections will point) and outputs (from which connections will point). These are declared inside of the node's block, one to a line, in the formats `>my_input_name` and `<my_output_name`, respectively.
 
 Example: a node with three inputs and two outputs
 ```
@@ -68,8 +67,13 @@ Alpha {
 ```
 
 ## metadata
-Metadata 
-TODO Write this.
+
+A node can also have key-value metadata, declared inside of the node's block, one key to a line, in the format `"my_key": "my_value"`.
+
+Example: a node with two items of metadata
+TODO write example
+
+The values can only be strings.
 
 
 # connections 
