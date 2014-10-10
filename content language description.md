@@ -1,4 +1,4 @@
-TODO Add diagrams.
+**TODO** Add diagrams.
 
 
 # purpose and scope of the content language
@@ -53,16 +53,16 @@ Let's look at what parts a node can have.
 
 ## inputs and outputs
 
-A node can have inputs (to which connections will point) and outputs (from which connections will point). These are declared inside of the node's block, one to a line, in the formats `>my_input_name` and `<my_output_name`, respectively.
+A node can have inputs (to which connections will point) and outputs (from which connections will point). These are declared inside of the node's block, one to a line, in the formats `+my_input_name` and `-my_output_name`, respectively.
 
 Example: a node with three inputs and two outputs
 ```
 Alpha {
-	>my_first_input
-	>my_second_input
-	>my_third_input
-	<my_first_output
-	<my_second_output
+	+my_first_input
+	+my_second_input
+	+my_third_input
+	-my_first_output
+	-my_second_output
 }
 ```
 
@@ -71,21 +71,71 @@ Alpha {
 A node can also have key-value metadata, declared inside of the node's block, one key to a line, in the format `"my_key": "my_value"`.
 
 Example: a node with two items of metadata
-TODO write example
+```
+Arthur {
+	"table_shape": "round"
+	"nicknames": "Art, Your Majesty, Dingus"
+}
+```
 
 The values can only be strings.
 
 
+## classes
+
+Classes work like classes in HTML, in that they provide names to which to attach styles in a separate style sheet. Classes are declared inside of a node's block, one to a line, in the format ".my_class_name".
+
+**TODO** Add a link to the document describing the style language.
+
+Example: a node with two classes
+```
+New_Brunswick_1 {
+	.server
+	.critical
+}
+```
+
+
 # connections 
-TODO write this.
+**TODO** Write this.
+
+Declare simple connections between nodes with the operator `->`, using the syntax `FromNode -> ToNode`.
+
+Example: two nodes that share a connection
+```
+Yankee
+Zulu
+Yankee -> Zulu
+```
+
+Declaring connections in this way causes the connections to use the unnamed default inputs and outputs of those nodes.
+
+In order to declare connections between specific inputs and outputs of nodes, specify an output on the left-hand side of the connection and/or an input on the right-hand side.
+
+Example: two nodes with three connections that use named inputs and outputs
+```
+Yankee {
+	+my_input
+	-my_output
+}
+
+Zulu {
+	+my_input
+	-my_output
+}
+
+Yankee-my_output -> Zulu+my_input
+Yankee -> Zulu+my_input
+Zulu-my_output -> Yankee
+```
 
 
 # containment and scoping
-TODO Write this.
+**TODO** Write this.
 
 
 ## Nodes are containers.
-TODO Write this.
+**TODO** Write this.
 
 
 ## Connections can't break containers.
@@ -96,41 +146,85 @@ In light of the nesting of nodes, there are some restrictions on which nodes can
 * a connection from an input of node A to an input of node B, where A contains B
 * a connection from an output of node A to an output of node B, where B contains A
 
-Example: a set of nested nodes with all of the possible connections (excluding reflexive connections and default inputs and outputs)
+Example: a set of nested nodes with all of the possible connections between them (including reflexive connections and default inputs and outputs)
 ```
 Alpha {
-	>my_input
-	<my_output
+	+my_input
+	-my_output
 
 	Bravo {
-		>my_input
-		<my_output
+		+my_input
+		-my_output
 	}
 
 	Charlie {
-		>my_input
-		<my_output
+		+my_input
+		-my_output
 	}
 
+	// reflexive connections
+	Bravo -> Bravo
+	Bravo-my_output -> Bravo
+	Bravo -> Bravo+my_input
+	Bravo-my_output -> Bravo+my_input
+	Charlie -> Charlie
+	Charlie-my_output -> Charlie
+	Charlie -> Charlie+my_input
+	Charlie-my_output -> Charlie+my_input
+
 	// sibling connections
-	Bravo<my_output -> Charlie>my_input
-	Charlie<my_output -> Bravo>my_input
+	Bravo-my_output -> Charlie+my_input
+	Bravo-my_output -> Charlie
+	Bravo -> Charlie+my_input
+	Bravo -> Charlie
+	Charlie-my_output -> Bravo+my_input
+	Charlie-my_output -> Bravo
+	Charlie -> Bravo+my_input
+	Charlie -> Bravo
 
 	// parent-to-child connections
-	Alpha>my_input -> Bravo>my_input
-	Alpha>my_input -> Charlie>my_input
+	Alpha+my_input -> Bravo+my_input
+	Alpha+my_input -> Bravo
+	Alpha -> Bravo+my_input
+	Alpha -> Bravo
+	Alpha+my_input -> Charlie+my_input
+	Alpha+my_input -> Charlie
+	Alpha -> Charlie+my_input
+	Alpha -> Charlie
 
 	// child-to-parent connections
-	Bravo<my_output -> Alpha<my_output
-	Charlie<my_output -> Alpha<my_output
+	Bravo-my_output -> Alpha-my_output
+	Bravo-my_output -> Alpha
+	Bravo -> Alpha-my_output
+	Bravo -> Alpha
+	Charlie-my_output -> Alpha-my_output
+	Charlie-my_output -> Alpha
+	Charlie -> Alpha-my_output
+	Charlie -> Alpha
 }
 
 Delta {
-	>my_input
-	<my_output
+	+my_input
+	-my_output
 }
 
-// connections between top-level sibling nodes
-Alpha<my_output -> Delta>my_input
-Delta<my_output -> Alpha>my_output
+// reflexive connections
+Alpha -> Alpha
+Alpha-my_output -> Alpha
+Alpha -> Alpha+my_input
+Alpha-my_output -> Alpha+my_input
+Delta -> Delta
+Delta-my_output -> Delta
+Delta -> Delta+my_input
+Delta-my_output -> Delta+my_input
+
+// sibling connections
+Alpha-my_output -> Delta+my_input
+Alpha-my_output -> Delta
+Alpha -> Delta+my_input
+Alpha -> Delta
+Delta-my_output -> Alpha+my_input
+Delta-my_output -> Alpha
+Delta -> Alpha+my_input
+Delta -> Alpha
 ```
