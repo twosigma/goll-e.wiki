@@ -44,7 +44,7 @@ Nodes with parts take the form of curly-brace bound blocks.
 Example: a node with some unspecified parts
 ```
 Alpha {
-	// Some parts go here.
+    // Some parts go here.
 }
 ```
 
@@ -58,11 +58,11 @@ A node can have inputs (to which connections will point) and outputs (from which
 Example: a node with three inputs and two outputs
 ```
 Alpha {
-	+my_first_input
-	+my_second_input
-	+my_third_input
-	-my_first_output
-	-my_second_output
+    +my_first_input
+    +my_second_input
+    +my_third_input
+    -my_first_output
+    -my_second_output
 }
 ```
 
@@ -73,8 +73,8 @@ A node can also have key-value metadata, declared inside of the node's block, on
 Example: a node with two items of metadata
 ```
 Arthur {
-	"table_shape": "round"
-	"nicknames": "Art, Your Majesty, Dingus"
+    "table_shape": "round"
+    "nicknames": "Art, Your Majesty, Dingus"
 }
 ```
 
@@ -90,8 +90,8 @@ Classes work like classes in HTML, in that they provide names to which to attach
 Example: a node with two classes
 ```
 New_Brunswick_1 {
-	.server
-	.critical
+    .server
+    .critical
 }
 ```
 
@@ -115,13 +115,13 @@ In order to declare connections between specific inputs and outputs of nodes, sp
 Example: two nodes with three connections that use named inputs and outputs
 ```
 Yankee {
-	+my_input
-	-my_output
+    +my_input
+    -my_output
 }
 
 Zulu {
-	+my_input
-	-my_output
+    +my_input
+    -my_output
 }
 
 Yankee-my_output -> Zulu+my_input
@@ -149,63 +149,63 @@ In light of the nesting of nodes, there are some restrictions on which nodes can
 Example: a set of nested nodes with all of the possible connections between them (including reflexive connections and default inputs and outputs)
 ```
 Alpha {
-	+my_input
-	-my_output
+    +my_input
+    -my_output
 
-	Bravo {
-		+my_input
-		-my_output
-	}
+    Bravo {
+        +my_input
+        -my_output
+    }
 
-	Charlie {
-		+my_input
-		-my_output
-	}
+    Charlie {
+        +my_input
+        -my_output
+    }
 
-	// reflexive connections
-	Bravo -> Bravo
-	Bravo-my_output -> Bravo
-	Bravo -> Bravo+my_input
-	Bravo-my_output -> Bravo+my_input
-	Charlie -> Charlie
-	Charlie-my_output -> Charlie
-	Charlie -> Charlie+my_input
-	Charlie-my_output -> Charlie+my_input
+    // reflexive connections
+    Bravo -> Bravo
+    Bravo-my_output -> Bravo
+    Bravo -> Bravo+my_input
+    Bravo-my_output -> Bravo+my_input
+    Charlie -> Charlie
+    Charlie-my_output -> Charlie
+    Charlie -> Charlie+my_input
+    Charlie-my_output -> Charlie+my_input
 
-	// sibling connections
-	Bravo-my_output -> Charlie+my_input
-	Bravo-my_output -> Charlie
-	Bravo -> Charlie+my_input
-	Bravo -> Charlie
-	Charlie-my_output -> Bravo+my_input
-	Charlie-my_output -> Bravo
-	Charlie -> Bravo+my_input
-	Charlie -> Bravo
+    // sibling connections
+    Bravo-my_output -> Charlie+my_input
+    Bravo-my_output -> Charlie
+    Bravo -> Charlie+my_input
+    Bravo -> Charlie
+    Charlie-my_output -> Bravo+my_input
+    Charlie-my_output -> Bravo
+    Charlie -> Bravo+my_input
+    Charlie -> Bravo
 
-	// parent-to-child connections
-	Alpha+my_input -> Bravo+my_input
-	Alpha+my_input -> Bravo
-	Alpha -> Bravo+my_input
-	Alpha -> Bravo
-	Alpha+my_input -> Charlie+my_input
-	Alpha+my_input -> Charlie
-	Alpha -> Charlie+my_input
-	Alpha -> Charlie
+    // parent-to-child connections
+    Alpha+my_input -> Bravo+my_input
+    Alpha+my_input -> Bravo
+    Alpha -> Bravo+my_input
+    Alpha -> Bravo
+    Alpha+my_input -> Charlie+my_input
+    Alpha+my_input -> Charlie
+    Alpha -> Charlie+my_input
+    Alpha -> Charlie
 
-	// child-to-parent connections
-	Bravo-my_output -> Alpha-my_output
-	Bravo-my_output -> Alpha
-	Bravo -> Alpha-my_output
-	Bravo -> Alpha
-	Charlie-my_output -> Alpha-my_output
-	Charlie-my_output -> Alpha
-	Charlie -> Alpha-my_output
-	Charlie -> Alpha
+    // child-to-parent connections
+    Bravo-my_output -> Alpha-my_output
+    Bravo-my_output -> Alpha
+    Bravo -> Alpha-my_output
+    Bravo -> Alpha
+    Charlie-my_output -> Alpha-my_output
+    Charlie-my_output -> Alpha
+    Charlie -> Alpha-my_output
+    Charlie -> Alpha
 }
 
 Delta {
-	+my_input
-	-my_output
+    +my_input
+    -my_output
 }
 
 // reflexive connections
