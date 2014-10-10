@@ -96,8 +96,7 @@ New_Brunswick_1 {
 ```
 
 
-# connections 
-**TODO** Write this.
+# connections
 
 Declare simple connections between nodes with the operator `->`, using the syntax `FromNode -> ToNode`.
 
