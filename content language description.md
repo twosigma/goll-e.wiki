@@ -85,7 +85,7 @@ The values can only be strings.
 
 ## classes
 
-Classes work like classes in HTML, in that they provide names to which to attach styles in a separate style sheet. Classes are declared inside of a node's block, one to a line, in the format ".my_class_name".
+Classes work like classes in HTML, in that they provide names to which to attach styles in a separate style sheet. Classes are declared inside of a node's block, one to a line, in the format `.my_class_name`.
 
 **TODO** Add a link to the document describing the style language.
 
@@ -100,7 +100,7 @@ New_Brunswick_1 {
 
 # connections
 
-Declare simple connections between nodes with the operator `->`, using the syntax `FromNode -> ToNode`.
+Declare simple connections between nodes with the operator `->`, in the format `FromNode -> ToNode`.
 
 Example: two nodes that share a connection
 ```
