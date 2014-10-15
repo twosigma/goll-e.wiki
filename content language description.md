@@ -132,16 +132,30 @@ Zulu-my_output -> Yankee
 
 
 # containment and scoping
-**TODO** Write this.
+
+The content language differs from other graph description languages in important way - subgraphs can exist inside of containers.
 
 
-## Nodes are containers.
-**TODO** Write this.
+## containment: Nodes are containers.
+
+The language makes no distinction between nodes and containers. A node might contain other nodes or it might contain none. The syntax for contained nodes is identical to the syntax of top-level nodes, aside from being inside of the block of another node.
+
+Example: a set of six nodes with two levels of nesting
+```
+Golf {
+    Hotel {
+        India
+        Juliet
+    }
+    Kilo
+}
+Lima
+```
 
 
-## Connections can't break containers.
+## scoping: Connections can't break containers.
 
-In light of the nesting of nodes, there are some restrictions on which nodes can share connections. The following three types of connections are the only permissible types:
+In light of the nesting of nodes, there are some restrictions on which nodes can share connections. A container defines a scope for connections. The following three types of connections are the only permissible types:
 
 * a connection from an output of node A to an input of node B, where A and B are siblings
 * a connection from an input of node A to an input of node B, where A contains B
