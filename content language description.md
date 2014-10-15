@@ -133,7 +133,7 @@ Zulu-my_output -> Yankee
 
 # containment and scoping
 
-The content language differs from other graph description languages in important way - subgraphs can exist inside of containers.
+The content language differs from other graph description languages in an important way - subgraphs can exist inside of containers.
 
 
 ## containment: Nodes are containers.
