@@ -5,7 +5,7 @@
 
 The content language does...
 * declare nodes.
-* declare a nodes' inputs and outputs.
+* declare nodes' inputs and outputs.
 * declare connections between nodes' inputs and outputs.
 * describe the nesting of nodes.
 * assign metadata to nodes.
