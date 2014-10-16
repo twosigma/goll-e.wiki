@@ -100,13 +100,13 @@ New_Brunswick_1 {
 
 # connections
 
-Declare simple connections between nodes with the operator `->`, in the format `FromNode -> ToNode`.
+Declare a simple connection between nodes by first naming the connection and then specifying the endpoints with the operator `->`, in the format `ConnectionName FromNode -> ToNode`.
 
 Example: two nodes that share a connection
 ```
 Yankee
 Zulu
-Yankee -> Zulu
+my_connection Yankee -> Zulu
 ```
 
 Declaring connections in this way causes the connections to use the unnamed default inputs and outputs of those nodes.
@@ -125,9 +125,21 @@ Zulu {
     -my_output
 }
 
-Yankee-my_output -> Zulu+my_input
-Yankee -> Zulu+my_input
-Zulu-my_output -> Yankee
+first_connection Yankee-my_output -> Zulu+my_input
+second_connection Yankee -> Zulu+my_input
+third_connection Zulu-my_output -> Yankee
+```
+
+Similarly to how metadata and classes are declared on nodes, they can be declared on connections.
+
+Example: a connection with an item of metadata and a class
+```
+Romeo
+Sierra
+Tango Romeo -> Sierra {
+    "tempo": "allegro"
+    .dance
+}
 ```
 
 
@@ -178,44 +190,44 @@ Alpha {
     }
 
     // reflexive connections
-    Bravo -> Bravo
-    Bravo-my_output -> Bravo
-    Bravo -> Bravo+my_input
-    Bravo-my_output -> Bravo+my_input
-    Charlie -> Charlie
-    Charlie-my_output -> Charlie
-    Charlie -> Charlie+my_input
-    Charlie-my_output -> Charlie+my_input
+    connection_01 Bravo -> Bravo
+    connection_02 Bravo-my_output -> Bravo
+    connection_03 Bravo -> Bravo+my_input
+    connection_04 Bravo-my_output -> Bravo+my_input
+    connection_05 Charlie -> Charlie
+    connection_06 Charlie-my_output -> Charlie
+    connection_07 Charlie -> Charlie+my_input
+    connection_08 Charlie-my_output -> Charlie+my_input
 
     // sibling connections
-    Bravo-my_output -> Charlie+my_input
-    Bravo-my_output -> Charlie
-    Bravo -> Charlie+my_input
-    Bravo -> Charlie
-    Charlie-my_output -> Bravo+my_input
-    Charlie-my_output -> Bravo
-    Charlie -> Bravo+my_input
-    Charlie -> Bravo
+    connection_09 Bravo-my_output -> Charlie+my_input
+    connection_10 Bravo-my_output -> Charlie
+    connection_11 Bravo -> Charlie+my_input
+    connection_12 Bravo -> Charlie
+    connection_13 Charlie-my_output -> Bravo+my_input
+    connection_14 Charlie-my_output -> Bravo
+    connection_15 Charlie -> Bravo+my_input
+    connection_16 Charlie -> Bravo
 
     // parent-to-child connections
-    Alpha+my_input -> Bravo+my_input
-    Alpha+my_input -> Bravo
-    Alpha -> Bravo+my_input
-    Alpha -> Bravo
-    Alpha+my_input -> Charlie+my_input
-    Alpha+my_input -> Charlie
-    Alpha -> Charlie+my_input
-    Alpha -> Charlie
+    connection_17 Alpha+my_input -> Bravo+my_input
+    connection_18 Alpha+my_input -> Bravo
+    connection_19 Alpha -> Bravo+my_input
+    connection_20 Alpha -> Bravo
+    connection_21 Alpha+my_input -> Charlie+my_input
+    connection_22 Alpha+my_input -> Charlie
+    connection_23 Alpha -> Charlie+my_input
+    connection_24 Alpha -> Charlie
 
     // child-to-parent connections
-    Bravo-my_output -> Alpha-my_output
-    Bravo-my_output -> Alpha
-    Bravo -> Alpha-my_output
-    Bravo -> Alpha
-    Charlie-my_output -> Alpha-my_output
-    Charlie-my_output -> Alpha
-    Charlie -> Alpha-my_output
-    Charlie -> Alpha
+    connection_25 Bravo-my_output -> Alpha-my_output
+    connection_26 Bravo-my_output -> Alpha
+    connection_27 Bravo -> Alpha-my_output
+    connection_28 Bravo -> Alpha
+    connection_29 Charlie-my_output -> Alpha-my_output
+    connection_30 Charlie-my_output -> Alpha
+    connection_31 Charlie -> Alpha-my_output
+    connection_32 Charlie -> Alpha
 }
 
 Delta {
@@ -224,22 +236,22 @@ Delta {
 }
 
 // reflexive connections
-Alpha -> Alpha
-Alpha-my_output -> Alpha
-Alpha -> Alpha+my_input
-Alpha-my_output -> Alpha+my_input
-Delta -> Delta
-Delta-my_output -> Delta
-Delta -> Delta+my_input
-Delta-my_output -> Delta+my_input
+connection_33 Alpha -> Alpha
+connection_34 Alpha-my_output -> Alpha
+connection_35 Alpha -> Alpha+my_input
+connection_36 Alpha-my_output -> Alpha+my_input
+connection_37 Delta -> Delta
+connection_38 Delta-my_output -> Delta
+connection_39 Delta -> Delta+my_input
+connection_40 Delta-my_output -> Delta+my_input
 
 // sibling connections
-Alpha-my_output -> Delta+my_input
-Alpha-my_output -> Delta
-Alpha -> Delta+my_input
-Alpha -> Delta
-Delta-my_output -> Alpha+my_input
-Delta-my_output -> Alpha
-Delta -> Alpha+my_input
-Delta -> Alpha
+connection_41 Alpha-my_output -> Delta+my_input
+connection_42 Alpha-my_output -> Delta
+connection_43 Alpha -> Delta+my_input
+connection_44 Alpha -> Delta
+connection_45 Delta-my_output -> Alpha+my_input
+connection_46 Delta-my_output -> Alpha
+connection_47 Delta -> Alpha+my_input
+connection_48 Delta -> Alpha
 ```
