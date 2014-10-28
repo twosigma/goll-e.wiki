@@ -100,13 +100,13 @@ New_Brunswick_1 {
 
 # connections
 
-Declare a simple connection between nodes by first naming the connection and then specifying the endpoints with the operator `->`, in the format `ConnectionName FromNode -> ToNode`.
+Declare a simple connection between nodes by first using the keyword conection and then naming the connection followed by specifying the endpoints with the operator `->`, in the format `coonnection ConnectionName FromNode -> ToNode`.
 
 Example: two nodes that share a connection
 ```
 Yankee
 Zulu
-my_connection Yankee -> Zulu
+connection my_connection Yankee -> Zulu
 ```
 
 Declaring connections in this way causes the connections to use the unnamed default inputs and outputs of those nodes.
@@ -125,9 +125,9 @@ Zulu {
     -my_output
 }
 
-first_connection Yankee-my_output -> Zulu+my_input
-second_connection Yankee -> Zulu+my_input
-third_connection Zulu-my_output -> Yankee
+connection first_connection Yankee-my_output -> Zulu+my_input
+connection second_connection Yankee -> Zulu+my_input
+connection third_connection Zulu-my_output -> Yankee
 ```
 
 Similarly to how metadata and classes are declared on nodes, they can be declared on connections.
@@ -136,7 +136,7 @@ Example: a connection with an item of metadata and a class
 ```
 Romeo
 Sierra
-Tango Romeo -> Sierra {
+connection Tango Romeo -> Sierra {
     "tempo": "allegro"
     .dance
 }
