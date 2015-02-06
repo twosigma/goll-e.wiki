@@ -7,7 +7,7 @@ The code consists of three major parts:
 Branches of interest are as follows:
 
 * `master`, which will contain demo-ready versions of the application
-* `develop`, which is where we integrate feature branches
+* `develop`, which is where we integrate feature branches into a working version of the application
 * `dataModel`, which contains an in-progress version of the model component
 * `Layout`, which contains an in-progress version of the automatic layout component
 * `ios`, which contains an in-progress version of input/output port rendering for the view component
