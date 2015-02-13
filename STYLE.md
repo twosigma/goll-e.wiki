@@ -28,7 +28,7 @@ var c = 1;
 ```
 
 ### Variable naming
-`localVarName, ClassName, ClassName.staticProperty, CONSTANT_AND_IMMUTABLE`
+`localVarName, ClassName, ClassName.staticProperty, CONSTANT_AND_IMMUTABLE, _fauxPrivateVariable`
 
 
 ## Semicolons
