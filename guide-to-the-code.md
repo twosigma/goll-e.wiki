@@ -8,9 +8,6 @@ Branches of interest are as follows:
 
 * `master`, which will contain demo-ready versions of the application
 * `develop`, which is where we integrate feature branches into a working version of the application
-* `dataModel`, which contains an in-progress version of the model component
-* `Layout`, which contains an in-progress version of the automatic layout component
-* `ios`, which contains an in-progress version of input/output port rendering for the view component
-* `feature-gcl-parser`, which contains an in-progress version of the parser component for the content language
+* various feature branches, which come and go as their features are begun and completed
 
 Other branches are misplaced and/or waiting to be pruned.
