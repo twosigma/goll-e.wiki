@@ -127,24 +127,71 @@ Always use spaces around operators. E.g.
 After about 50 lines, it may be time to break up a function. That may seem short, but try it. It will probably be more readable. 
 
 # Automatic style checking
-It is highly recommended to use JSLint with your favorite editor. It will warn you about most of the rules in this guide when used with the following settings.
+It is highly recommended to use ESLint with your favorite editor. It will warn you about most of the rules in this guide when used with the following settings.
 ```
 {
-  "regexdash": true,
-  "browser": true,
-  "wsh": true,
-  "trailing": true,
+  "ecmaFeatures": {
+    "jsx": true
+  },
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "rules": {
+    // Warn when double quotes are used.
+    "quotes": [1, "single"],
 
-  "curly": true,
-  "indent": 2,
-  "latedef": true,
-  "quotmark": "single",
-  "yui": true,
-  "es3": true,
-  "gcl": true,
-  "maxcomplexity": 6
+    // Warn when trailing spaces are detected.
+    "no-trailing-spaces": 1,
+
+    // Warn when dangling commas are present.
+    "no-comma-dangle": 1,
+
+    // Warn when the brace style isn't correct.
+    "brace-style": [1, "1tbs"],
+
+    // Disable reporting on missing "use strict" statements. By virtue of
+    // having at least one dependency that has "use strict" enabled, we
+    // get it for free.
+    "strict": [0, "function"],
+
+    // Turn off error/warning for dangling underscores. We're ok with them.
+    "no-underscore-dangle": 0,
+
+    // Warn if a global variable is being overwritten.
+    "no-undef": 1,
+
+    // Warn if a variable in a function/method shadows another variable defined
+    // at a higher scope.
+    "no-shadow": 1,
+
+    // Warn if there are unused variables in a file.
+    "no-unused-vars": 1,
+
+    // Warn if there are extraneous spaces on a line.
+    "no-multi-spaces": 1,
+
+    // Warn if the are extraneous space characters around a key-value pair
+    // in an object literal.
+    "key-spacing" : 1,
+
+    // Error if the something other than two spaces is used for indentation.
+    "indent": [1, 2],
+
+    // Warn if the cyclomatic complexity goes above six for any given function.
+    "complexity": [1, 6],
+
+    // Warn if there are any instance of missing or incorrect declarations
+    // in a jsdoc header.
+    "valid-jsdoc": [1, {
+      
+      // Having to write "@returns {void}" for every void method seems kind of
+      // silly, so lets not require this.
+      "requireReturn": false
+    }]
+  }
 }
-```
+
 
 # Javascript Documentation
 Use JSDoc syntax. http://usejsdoc.org/
