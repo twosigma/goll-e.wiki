@@ -191,6 +191,7 @@ It is highly recommended to use ESLint with your favorite editor. It will warn y
     }]
   }
 }
+```
 
 
 # Javascript Documentation
