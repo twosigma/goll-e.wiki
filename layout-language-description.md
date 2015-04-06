@@ -50,7 +50,7 @@ TopLevelNode > MyNode.my_input N 10%
 TopLevelNode.my_output E 55%
 ```
 
-For corners it is similar, however keep in mind that for corners there are two ways to specify the same position.
+For corners it is similar, however we must keep in mind that there two ways to specify the same corner position.
 
 Example: an input positioned directly on the top-left corner of a node.
 ```
