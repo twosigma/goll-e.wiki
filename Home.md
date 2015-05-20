@@ -1,1 +1,1 @@
-Welcome to the goll-e wiki!
+Welcome to the GOLL-E wiki!

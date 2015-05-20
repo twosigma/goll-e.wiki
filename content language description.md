@@ -4,32 +4,31 @@
 # purpose and scope of the content language
 
 The content language does...
-* declare nodes.
-* declare nodes' inputs and outputs.
-* declare connections between nodes' inputs and outputs.
-* describe the nesting of nodes.
-* assign metadata to nodes.
-* assign styling classes to nodes.
+* declare vertices.
+* declare ports.
+* declare edges.
+* describe the nesting of elements in containers.
+* assign metadata to elements.
+* assign styling classes to elements.
 * do all of this in a human-editable format.
 
 The content language does not...
 * describe the positions of elements.
 * describe the sizes of elements.
 * describe the styles of elements.
-* describe the styles of classes of nodes.
-* get written by any component of GOLL-E.
+* describe the styles of classes.
 
 
-# nodes
+# vertices
 
-Nodes are the first-class elements in the content language. Specify a node simply by giving it a name on its own line.
+Vertices are the first-class elements in the content language. Specify a vertex by using the `vertex` keyword, followed by an identifier.
 
-Example: one node
+Example: one vertex
 ```
-Alpha
+vertex Alpha
 ```
 
-Example: five nodes
+Example: five vertices
 ```
 Alpha
 Bravo
