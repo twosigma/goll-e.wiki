@@ -38,16 +38,18 @@ To position a port along a side of a vertex, give the fully qualified path of th
 
 Example: an input positioned near the top-left corner of a vertex and an output positioned just below the midpoint of the right side of a vertex
 ```
-TopLevelNode>MyNode.my_input N 10%
-TopLevelNode.my_output E 55%
+TopLevelVertex>MyVertex.my_input N 10%
+TopLevelVertex.my_output E 55%
 ```
 
-To position a port on a corner of a vertex, follow the syntax above, but give the letters for an ordinal direction and omit the percentage.
+For corners it is similar, however we must keep in mind that there two ways to specify the same corner position.
 
-Example: an input positioned at the bottom-left corner of a vertex
+Example: an input positioned directly on the top-left corner of a vertex.
 ```
-MyNode.my_input SW
+MyVertex.my_input N 0%
+MyVertex.my_other_input E 0%
 ```
+Both of those specify the same position on a vertex.
 
 
 ## positioning edges
