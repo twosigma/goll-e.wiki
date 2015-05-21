@@ -7,4 +7,4 @@ The procedure for installing and executing the GOLL-E server on your UNIX machin
 1. Run `bower install` to install the front-end dependencies.
 1. Run `gulp ci` to build the product and run the tests, or `gulp build` to skip the tests.
 1. Run `npm start` to run the server.
-1. Verify that the server is running by visiting your GOLL-E instance at localhost:3000.
+1. Verify that the server is running by visiting your GOLL-E instance at localhost:3000 in Google Chrome.
